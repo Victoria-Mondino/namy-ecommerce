@@ -832,3 +832,5 @@ p{ margin:0; }
 }
 .nav-bar-inner.container{ padding-left:var(--pad); padding-right:var(--pad); }
 .announce-track span{ gap:.3em; }
+.nav-bar-inner.container{padding-left:var(--pad);padding-right:var(--pad)}
+.announce-track span{gap:.3em}
