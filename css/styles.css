@@ -196,7 +196,7 @@ p{ margin:0; }
 }
 .nav-links a:hover, .nav-links a.active{ color: var(--cream); }
 .nav-links a:hover::after, .nav-links a.active::after{ width:100%; }
-.nav-actions{ display:flex; align-items:center; gap:10px; }
+.nav-actions{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
 .cart-btn{
   display:flex; align-items:center; gap:8px;
   background: var(--pink-soft); color: var(--maroon);
@@ -204,14 +204,18 @@ p{ margin:0; }
   padding: 10px 20px 10px 20px;
   font-weight: 700; font-size: 13px; letter-spacing:.04em; text-transform: uppercase;
   position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
   transition: transform .3s var(--ease), background .3s ease;
 }
 .cart-btn:hover{ background: var(--white); transform: translateY(-2px); }
+.cart-btn svg{ flex-shrink: 0; width:18px; height:18px; }
 .cart-count{
   background: var(--maroon); color: var(--cream);
-  width: 20px; height:20px; border-radius:50%;
+  width: 20px; height:20px; min-width:20px; min-height:20px; flex-shrink:0;
+  border-radius:50%;
   font-size: 11px; display:inline-flex; align-items:center; justify-content:center;
-  font-weight:700;
+  font-weight:700; line-height:1;
 }
 .nav-burger{
   display:none; width:44px;height:44px; border-radius:50%;
@@ -807,3 +811,24 @@ p{ margin:0; }
   background: rgba(255,255,255,.1); color:var(--cream); border:1px solid var(--line-on-dark);
   display:flex; align-items:center; justify-content:center;
 }
+.logo{ gap:0; }
+
+@media (max-width: 480px){
+  .nav-actions{ gap:8px; }
+  .nav-actions .icon-btn,
+  .nav-actions .nav-burger{ width:40px; height:40px; flex-shrink:0; }
+  .nav-actions .cart-btn{
+    width:40px; height:40px; padding:0; gap:0;
+    justify-content:center; border-radius:50%;
+  }
+  .nav-actions .cart-btn .cart-label{ display:none; }
+  .nav-actions .cart-btn svg{ width:19px; height:19px; }
+  .nav-actions .cart-btn .cart-count{
+    position:absolute; top:-5px; right:-5px;
+    width:19px; height:19px; min-width:19px; min-height:19px;
+    background:var(--yellow); color:var(--maroon);
+    border:2px solid var(--maroon); font-size:10px;
+  }
+}
+.nav-bar-inner.container{ padding-left:var(--pad); padding-right:var(--pad); }
+.announce-track span{ gap:.3em; }
